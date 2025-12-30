@@ -1,6 +1,5 @@
-name: Testa projekt
+name: Enkel CI
 
-# Workflowen körs när du laddar upp kod eller gör pull request till main
 on:
   push:
     branches: ["main"]
@@ -9,17 +8,26 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest  # GitHubs dator som kör jobben
+    runs-on: ubuntu-latest
+
     steps:
       # Hämtar koden från repositoryt
       - uses: actions/checkout@v4
 
-      # Enkel test-kommandorad
-      - name: Kör enkel test
-        run: echo "Workflow fungerar!"
+      # Steg 1: Skriv ut ett meddelande
+      - name: Hej från workflow
+        run: echo "Hej! Workflowen fungerar!"
 
-      # Lite fler steg som exempel
-      - name: Visa datum
-        run: date
-      - name: Visa användare
-        run: whoami
+      # Steg 2: Lista filer i repositoryt
+      - name: Lista filer
+        run: ls -la
+
+      # Steg 3: Visa Python-version (om Python finns installerat)
+      - name: Visa Python-version
+        run: python3 --version || echo "Python inte installerat"
+
+      # Steg 4: Visa användare och systeminfo
+      - name: Användare och system
+        run: |
+          whoami
+          uname -a
